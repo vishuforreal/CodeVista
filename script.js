@@ -1,9 +1,172 @@
 // CodeVista - Main Script
 let editor, currentFile = 'index.html';
 const files = {
-    'index.html': '<!DOCTYPE html>\n<html>\n<head>\n  <title>My Page</title>\n</head>\n<body>\n  <h1>Hello CodeVista!</h1>\n</body>\n</html>',
-    'style.css': '/* Your CSS */\nbody {\n  font-family: Arial, sans-serif;\n  margin: 0;\n  padding: 20px;\n}\n\nh1 {\n  color: #5F0A87;\n}',
-    'script.js': '// Your JavaScript\nconsole.log("Hello from CodeVista!");'
+    'index.html': `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome to CodeVista</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <h1 class="gradient-text">💻 CodeVista ✨</h1>
+      <p class="subtitle">Your Modern Online Code Playground</p>
+    </div>
+    
+    <div class="features">
+      <div class="feature-card">
+        <div class="icon">⚡</div>
+        <h3>Live Preview</h3>
+        <p>See your changes instantly</p>
+      </div>
+      
+      <div class="feature-card">
+        <div class="icon">🎨</div>
+        <h3>Beautiful Themes</h3>
+        <p>Dark, Light, Neon & more</p>
+      </div>
+      
+      <div class="feature-card">
+        <div class="icon">📸</div>
+        <h3>Capture Snapshots</h3>
+        <p>Save your code as images</p>
+      </div>
+    </div>
+    
+    <div class="cta">
+      <button class="btn" onclick="startCoding()">Start Coding Now!</button>
+    </div>
+  </div>
+  
+  <script src="script.js"></script>
+</body>
+</html>`,
+    'style.css': `/* CodeVista Welcome Page Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', Arial, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+.container {
+  text-align: center;
+  padding: 40px 20px;
+  max-width: 1200px;
+}
+
+.hero {
+  margin-bottom: 60px;
+}
+
+.gradient-text {
+  font-size: 4rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, #00D1FF, #FF00E5, #00D1FF);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradient 3s linear infinite;
+  margin-bottom: 20px;
+}
+
+@keyframes gradient {
+  to { background-position: 200% center; }
+}
+
+.subtitle {
+  font-size: 1.5rem;
+  opacity: 0.9;
+  font-weight: 300;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+  margin-bottom: 60px;
+}
+
+.feature-card {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  padding: 30px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.feature-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.icon {
+  font-size: 3rem;
+  margin-bottom: 15px;
+}
+
+.feature-card h3 {
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+}
+
+.feature-card p {
+  opacity: 0.8;
+  font-size: 1rem;
+}
+
+.btn {
+  background: white;
+  color: #764ba2;
+  border: none;
+  padding: 15px 40px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+}
+
+@media (max-width: 768px) {
+  .gradient-text {
+    font-size: 2.5rem;
+  }
+  
+  .subtitle {
+    font-size: 1.2rem;
+  }
+}`,
+    'script.js': `// CodeVista Welcome Script
+console.log('💻 Welcome to CodeVista! ✨');
+
+function startCoding() {
+  alert('🎉 Start editing the code to see magic happen!\n\nTry:\n- Edit HTML/CSS/JS\n- Switch layouts\n- Change themes\n- Capture snapshots');
+}
+
+// Add some interactivity
+document.addEventListener('DOMContentLoaded', () => {
+  console.log('CodeVista is ready! Start coding...');
+});`
 };
 
 let deviceSizes = {
@@ -437,7 +600,10 @@ function saveToStorage() {
 function loadFromStorage() {
     const saved = localStorage.getItem('codevista_files');
     if (saved) {
-        Object.assign(files, JSON.parse(saved));
+        const savedFiles = JSON.parse(saved);
+        Object.keys(savedFiles).forEach(key => {
+            files[key] = savedFiles[key];
+        });
     }
     
     const savedCurrent = localStorage.getItem('codevista_current');
@@ -445,7 +611,9 @@ function loadFromStorage() {
         currentFile = savedCurrent;
     }
     
-    editor.setValue(files[currentFile]);
+    if (editor) {
+        editor.setValue(files[currentFile]);
+    }
 }
 
 async function explainCode() {
