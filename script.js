@@ -191,6 +191,8 @@ function attachEventListeners() {
     document.getElementById('closeExplainModal').onclick = () => {
         document.getElementById('explainModal').classList.remove('active');
     };
+    
+    document.getElementById('downloadBtn').onclick = downloadProject;
 }
 
 function handleTab(cm) {
@@ -515,4 +517,21 @@ function generateFallbackExplanation(code) {
     
     explanation += '</ul><p><em>Tip: Connect to internet for AI-powered detailed explanations</em></p>';
     return explanation;
+}
+
+function downloadProject() {
+    const zip = new JSZip();
+    
+    Object.keys(files).forEach(filename => {
+        zip.file(filename, files[filename]);
+    });
+    
+    zip.generateAsync({ type: 'blob' }).then(blob => {
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = `codevista_project_${Date.now()}.zip`;
+        link.click();
+        URL.revokeObjectURL(link.href);
+        showToast('Project downloaded!');
+    });
 }

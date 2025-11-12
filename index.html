@@ -64,6 +64,11 @@
                 <option value="solarized">Solarized</option>
             </select>
             <input type="color" id="accentColor" value="#A4508B" title="Accent Color">
+            <button class="btn-secondary" id="downloadBtn" title="Download Project">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+                </svg>
+            </button>
             <button class="btn-primary" id="captureBtn">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
@@ -85,7 +90,9 @@
                     <input type="file" id="fileInput" accept=".html,.css,.js" multiple hidden>
                 </div>
             </div>
-            <textarea id="codeEditor"></textarea>
+            <div class="editor-wrapper">
+                <textarea id="codeEditor"></textarea>
+            </div>
         </div>
 
         <div class="preview-panel" id="previewPanel">
@@ -135,6 +142,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/addon/edit/matchtags.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/addon/selection/active-line.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
