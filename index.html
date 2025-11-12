@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeVista - Online Code Playground</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Fira+Code:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/theme/dracula.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/theme/material.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/theme/solarized.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/addon/hint/show-hint.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-left">
+            <div class="logo">
+                <img src="assets/logo.svg" alt="CodeVista">
+                <span>CodeVista</span>
+            </div>
+        </div>
+        
+        <div class="nav-center">
+            <button class="btn-icon" id="verticalLayout" title="Vertical Split">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="7" height="18" rx="2"/><rect x="14" y="3" width="7" height="18" rx="2"/>
+                </svg>
+            </button>
+            <button class="btn-icon" id="horizontalLayout" title="Horizontal Split">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/>
+                </svg>
+            </button>
+            <button class="btn-icon" id="fullscreenCode" title="Code Only">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+                </svg>
+            </button>
+            <button class="btn-icon" id="fullscreenPreview" title="Preview Only">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+                </svg>
+            </button>
+        </div>
+        
+        <div class="nav-right">
+            <select id="devicePreset" class="select-input">
+                <option value="desktop">Desktop</option>
+                <option value="laptop">Laptop</option>
+                <option value="tablet">Tablet</option>
+                <option value="mobile">Mobile</option>
+            </select>
+            <button class="btn-icon" id="rotateView" title="Rotate">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/>
+                </svg>
+            </button>
+            <select id="themeSelect" class="select-input">
+                <option value="dark">Dark</option>
+                <option value="light">Light</option>
+                <option value="neon">Neon</option>
+                <option value="solarized">Solarized</option>
+            </select>
+            <input type="color" id="accentColor" value="#A4508B" title="Accent Color">
+            <button class="btn-primary" id="captureBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                    <circle cx="12" cy="13" r="4"/>
+                </svg>
+                Capture
+            </button>
+        </div>
+    </nav>
+
+    <div class="main-container" id="mainContainer">
+        <div class="code-panel" id="codePanel">
+            <div class="panel-header">
+                <div class="file-tabs" id="fileTabs"></div>
+                <div class="file-actions">
+                    <button class="btn-icon" id="explainBtn" title="Explain Selected Code">💡</button>
+                    <button class="btn-icon" id="newFileBtn" title="New File">+</button>
+                    <button class="btn-icon" id="uploadBtn" title="Upload">↑</button>
+                    <input type="file" id="fileInput" accept=".html,.css,.js" multiple hidden>
+                </div>
+            </div>
+            <textarea id="codeEditor"></textarea>
+        </div>
+
+        <div class="preview-panel" id="previewPanel">
+            <div class="panel-header">
+                <span>Live Preview</span>
+                <div class="preview-controls">
+                    <span id="sizeDisplay">1200×800</span>
+                    <button class="btn-icon" id="refreshPreview" title="Refresh">⟳</button>
+                </div>
+            </div>
+            <div class="preview-wrapper" id="previewWrapper">
+                <iframe id="previewFrame" sandbox="allow-scripts"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="captureModal">
+        <div class="modal-content">
+            <h3>Capture Snapshot</h3>
+            <button class="btn-secondary" id="captureOutput">Capture Output</button>
+            <button class="btn-secondary" id="captureCode">Capture Selected Code</button>
+            <button class="btn-close" id="closeModal">×</button>
+        </div>
+    </div>
+
+    <div class="modal" id="explainModal">
+        <div class="modal-content explain-modal">
+            <h3>Code Explanation</h3>
+            <div id="explainContent" class="explain-content">Select code and click Explain...</div>
+            <button class="btn-close" id="closeExplainModal">×</button>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/xml/xml.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/css/css.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/javascript/javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/htmlmixed/htmlmixed.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/addon/hint/show-hint.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/addon/hint/xml-hint.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/addon/hint/html-hint.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/addon/hint/css-hint.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/addon/hint/javascript-hint.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/addon/edit/closetag.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/addon/edit/matchtags.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/addon/selection/active-line.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
